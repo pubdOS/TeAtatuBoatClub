@@ -4,6 +4,7 @@ import ScrollStrip from './ScrollStrip.jsx'
 import Photo from './Photo.jsx'
 import { framed } from './framing.js'
 import { theme } from './theme.js'
+import { inEditor } from './useKit.js'
 import './kit.css'
 
 // The kit's section types (EDITING_ASSISTANT_PLAN.md, "The kit catalogue").
@@ -404,7 +405,6 @@ function Pricing({ variant, f }) {
 // all; inside the editor it holds its place with one quiet line instead, and
 // the section's form says what it needs.
 const CMS = 'https://cms.pubd.io'
-const inEditor = () => typeof window !== 'undefined' && window.self !== window.top && new URLSearchParams(window.location.search).has('pubd-edit')
 function Stars({ n }) {
   const full = Math.max(0, Math.min(5, Math.round(Number(n) || 0)))
   return (

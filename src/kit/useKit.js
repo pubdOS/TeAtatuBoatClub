@@ -6,6 +6,15 @@ import { useEffect, useState } from 'react'
 // `pubd:kit` event, and the page re-renders with its real components: that is
 // the live preview. Outside the editor nothing listens.
 
+// Inside the Pubd editor? Decided once, when the site first loads. The editor
+// opens the site at /?pubd-edit=1 and then moves between pages, which drops the
+// query, so testing the address on each page made "add a section" work on the
+// first page only (TABC membership page, 24 Nov 2026). No route is lazy-loaded,
+// so this module is evaluated on that first load.
+const EDITING = typeof window !== 'undefined' && window.self !== window.top
+  && new URLSearchParams(window.location.search).has('pubd-edit')
+export const inEditor = () => EDITING
+
 export function parseKit(raw) {
   try {
     const v = typeof raw === 'string' && raw.trim() ? JSON.parse(raw) : raw
@@ -20,8 +29,7 @@ export function parseKit(raw) {
 export default function useKit(page, raw) {
   const [list, setList] = useState(() => parseKit(raw))
   useEffect(() => {
-    // The same test Layout uses to load the bridge: framed by the editor.
-    if (window.self === window.top || !new URLSearchParams(window.location.search).has('pubd-edit')) return
+    if (!EDITING) return
     const key = `${page} - Page - Kit`
     const on = (e) => { if (e.detail?.key === key) setList(parseKit(e.detail.value)) }
     window.addEventListener('pubd:kit', on)
