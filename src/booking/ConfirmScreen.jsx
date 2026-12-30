@@ -55,6 +55,10 @@ export default function ConfirmScreen({ member, selections, fallback, onBack, on
   // masked hint of the address we hold so they can recognise it without us
   // disclosing it to anyone who guessed their membership number.
   const [email, setEmail] = useState('')
+  // The boat the bay is for (the club asked, 30 Dec 2026): the office needs to
+  // know what will be on the hardstand, not just who booked it.
+  const [boat, setBoat] = useState('')
+  const boatRef = useRef(null)
   const needEmail = !member.hasEmail
   // Focused when it is the thing standing in the way, so the fix is where the
   // eye already is rather than somewhere up the page.
@@ -63,6 +67,11 @@ export default function ConfirmScreen({ member, selections, fallback, onBack, on
 
   async function handleConfirm() {
     setError('')
+    if (!boat.trim()) {
+      setError('Please add the name of your boat.')
+      boatRef.current?.focus()
+      return
+    }
     // The button used to be DISABLED until these were satisfied, which left
     // someone looking at a greyed-out control with no idea which of two things
     // was wrong. A disabled control that cannot say why is a dead end. It now
@@ -84,6 +93,7 @@ export default function ConfirmScreen({ member, selections, fallback, onBack, on
         membershipNumber: member.membershipNumber,
         acknowledged: ack,
         email: email.trim(),
+        boatName: boat.trim(),
         slots: selections.map((s) => ({ berthId: s.berthId, slotDate: s.slotDate, slotPeriod: s.period })),
       })
       if (res.ok) onSuccess(res.booking)
@@ -149,6 +159,23 @@ export default function ConfirmScreen({ member, selections, fallback, onBack, on
           {cancelNotice}{' '}
           <a href={`mailto:${officeEmail}`} className="font-semibold text-accent hover:underline">{officeEmail}</a>
         </p>
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor="bookingBoat" className="mb-1 block text-sm font-semibold text-navy">
+          Boat name
+        </label>
+        <input
+          id="bookingBoat"
+          ref={boatRef}
+          type="text"
+          value={boat}
+          onChange={(e) => setBoat(e.target.value)}
+          required
+          maxLength={80}
+          autoComplete="off"
+          className="w-full rounded-xl border border-navy/15 px-4 py-3"
+        />
       </div>
 
       {/* Where the confirmation goes. Asked here rather than at the identity

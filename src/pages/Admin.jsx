@@ -84,13 +84,14 @@ export default function Admin() {
         <p className="text-navy/50">No upcoming bookings.</p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-navy/10">
-          <table className="w-full min-w-[640px] text-sm">
+          <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-sand text-left text-navy/60">
               <tr>
                 <th className="px-4 py-3 font-semibold">Date</th>
                 <th className="px-4 py-3 font-semibold">Bay</th>
                 <th className="px-4 py-3 font-semibold">Member</th>
                 <th className="px-4 py-3 font-semibold">Member #</th>
+                <th className="px-4 py-3 font-semibold">Boat</th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
@@ -101,6 +102,7 @@ export default function Admin() {
                   <td className="px-4 py-3">Bay {b.berth_id}</td>
                   <td className="px-4 py-3">{b.member_name}</td>
                   <td className="px-4 py-3">{b.membership_number}</td>
+                  <td className="px-4 py-3">{b.vessel_name || <span className="text-navy/40">Not given</span>}</td>
                   <td className="px-4 py-3 text-right">
                     <button onClick={() => cancel(b.id)} className="text-sm font-semibold text-red-600 hover:underline">
                       Cancel
