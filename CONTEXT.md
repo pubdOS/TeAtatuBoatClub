@@ -9,6 +9,12 @@ of the CMS. Contacts: **Dan** (manager, the one who emails changes) and **Barry 
 
 ## Current state
 
+### ▶ 2026-12-30: booking asks for the BOAT NAME (club request) SHIPPED
+- Confirm step has a required "Boat name" field (max 80), sent as `boatName`. The CMS saves it in
+  `booking_bookings.vessel_name` (migration 20261230000000) and shows it in both emails ("Boat"), the
+  CMS Bookings tab and /admin (Boat column; older bookings "Not given"). Not prefilled from past
+  bookings (weak-credential rule). CMS 098f747, site 2ec64a6.
+
 ### ▶ 2026-11-24/25 (latest)
 - **Membership forms back (Dan, 24 Nov):** they were never migrated from Wix. The 2026-27 form PDF is in a
   Downloads kit section on the Membership page (after Join; the Join steps say "...form below"), added
